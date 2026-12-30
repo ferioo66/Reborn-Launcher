@@ -16,6 +16,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+      - name: Fix manifest namespace
+        run: |
+          NS="http:""//schemas.""android.com""/apk/res/android"
+          sed -i "s|xmlns:android=\"[^\"]*\"|xmlns:android=\"${NS}\"|" app/src/main/AndroidManifest.xml
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
